@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claimr</title>
+<link rel="icon" type="image/png" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#000;color:#fff;font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::-webkit-scrollbar{width:2px}::-webkit-scrollbar-thumb{background:#222}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:99;display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:56px;border-bottom:1px solid #111;background:rgba(0,0,0,.85);backdrop-filter:blur(16px)}
+.nav-brand{display:flex;align-items:center;gap:9px;text-decoration:none}
+.nav-brand img{width:26px;image-rendering:pixelated}
+.nav-brand-name{font-size:16px;font-weight:800;color:#fff;letter-spacing:-.4px}
+.nav-brand-name b{color:#22c55e}
+.nav-right{display:flex;align-items:center;gap:6px}
+.nav-link{font-size:12px;font-weight:500;color:#555;text-decoration:none;padding:6px 12px;border-radius:6px;transition:color .15s,background .15s}
+.nav-link:hover{color:#fff;background:#111}
+.pill{display:inline-flex;align-items:center;font-size:12px;font-weight:700;padding:7px 16px;border-radius:8px;cursor:pointer;border:none;font-family:'Inter',sans-serif;text-decoration:none;transition:all .15s}
+.pill-green{background:#22c55e;color:#000}
+.pill-green:hover{background:#16a34a}
+.pill-outline{background:transparent;color:#fff;border:1px solid #222}
+.pill-outline:hover{background:#111;border-color:#333}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 24px 60px;position:relative}
+
+/* scanline overlay */
+.hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.08) 2px,rgba(0,0,0,.08) 4px);pointer-events:none;z-index:1}
+
+/* radial green aura behind logo */
+.hero-aura{position:absolute;width:480px;height:480px;background:radial-gradient(circle,rgba(34,197,94,.18) 0%,transparent 65%);left:50%;top:50%;transform:translate(-50%,-52%);pointer-events:none}
+
+/* dashed circle */
+.hero-ring{position:absolute;width:380px;height:380px;border:1px dashed rgba(34,197,94,.18);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-52%);animation:spin 40s linear infinite;pointer-events:none}
+.hero-ring2{position:absolute;width:480px;height:480px;border:1px dashed rgba(255,255,255,.04);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-52%);animation:spin 60s linear infinite reverse;pointer-events:none}
+@keyframes spin{to{transform:translate(-50%,-52%) rotate(360deg)}}
+
+.hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+
+.hero-logo{width:clamp(110px,16vw,180px);image-rendering:pixelated;filter:drop-shadow(0 0 32px rgba(34,197,94,.5));animation:bob 3.5s ease-in-out infinite;margin-bottom:36px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+.hero-tag{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(34,197,94,.25);background:rgba(34,197,94,.05);border-radius:100px;padding:4px 13px 4px 9px;font-size:10px;font-weight:700;color:#22c55e;text-transform:uppercase;letter-spacing:.1em;margin-bottom:24px}
+.hero-dot{width:5px;height:5px;border-radius:50%;background:#22c55e;box-shadow:0 0 6px #22c55e;animation:blink 2s ease infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+.hero h1{font-size:clamp(52px,10vw,116px);font-weight:900;letter-spacing:-.05em;line-height:.95;margin-bottom:22px}
+.hero h1 .g{color:#22c55e}
+.hero h1 .d{color:#333}
+
+.hero-sub{font-size:clamp(14px,1.8vw,17px);color:#555;max-width:440px;line-height:1.7;margin-bottom:36px}
+.hero-sub b{color:#999}
+
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:60px}
+
+/* stat strip */
+.stat-strip{display:flex;gap:0;border:1px solid #161616;border-radius:12px;overflow:hidden;background:#0a0a0a}
+.stat-item{padding:16px 32px;text-align:center;border-right:1px solid #161616}
+.stat-item:last-child{border-right:none}
+.stat-val{font-size:22px;font-weight:800;color:#22c55e;letter-spacing:-.03em}
+.stat-lbl{font-size:10px;color:#444;text-transform:uppercase;letter-spacing:.1em;margin-top:3px}
+
+/* DIVIDER */
+.divider{height:1px;background:linear-gradient(90deg,transparent,#1a1a1a 20%,#1a1a1a 80%,transparent)}
+
+/* HOW */
+.how-strip{display:flex;align-items:stretch;border-bottom:1px solid #111}
+@media(max-width:700px){.how-strip{flex-direction:column}}
+.how-step{flex:1;padding:48px 36px;border-right:1px solid #111;position:relative}
+.how-step:last-child{border-right:none}
+.how-n{font-size:10px;font-weight:800;color:#22c55e;letter-spacing:.15em;text-transform:uppercase;margin-bottom:18px}
+.how-step h3{font-size:17px;font-weight:800;margin-bottom:10px;letter-spacing:-.02em}
+.how-step p{font-size:13px;color:#444;line-height:1.7}
+.how-step p b{color:#777}
+.how-arrow{position:absolute;right:-10px;top:50%;transform:translateY(-50%);font-size:11px;color:#333;z-index:2}
+
+/* PANEL */
+.panel{padding:80px 24px}
+.panel-inner{max-width:1060px;margin:0 auto}
+.panel-label{font-size:10px;font-weight:800;color:#22c55e;text-transform:uppercase;letter-spacing:.14em;margin-bottom:12px}
+.panel-title{font-size:clamp(26px,4vw,40px);font-weight:800;letter-spacing:-.03em;margin-bottom:40px;line-height:1.1}
+.panel-title span{color:#22c55e}
+
+/* CARD */
+.card{background:#080808;border:1px solid #1a1a1a;border-radius:14px;overflow:hidden}
+.card-bar{padding:12px 18px;border-bottom:1px solid #111;display:flex;align-items:center;gap:6px;background:#0d0d0d}
+.card-dot{width:8px;height:8px;border-radius:50%;background:#1e1e1e}
+
+/* TABS */
+.tabs{display:flex;border-bottom:1px solid #111}
+.tab{font-size:11px;font-weight:700;color:#444;padding:12px 18px;cursor:pointer;border-bottom:2px solid transparent;letter-spacing:.04em;text-transform:uppercase;transition:color .15s,border-color .15s;user-select:none}
+.tab.on{color:#22c55e;border-bottom-color:#22c55e}
+.tab-body{display:none;padding:22px}
+.tab-body.on{display:block}
+
+/* FIELDS */
+.f{margin-bottom:14px}
+.f label{display:block;font-size:10px;font-weight:700;color:#333;text-transform:uppercase;letter-spacing:.1em;margin-bottom:7px}
+.f input{width:100%;background:#000;border:1px solid #1e1e1e;color:#fff;font-family:'Inter',sans-serif;font-size:13px;padding:10px 13px;border-radius:8px;outline:none;transition:border-color .15s}
+.f input:focus{border-color:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.07)}
+.f input::placeholder{color:#2a2a2a}
+.res{margin-top:12px;padding:11px 13px;border-radius:8px;font-size:12px;line-height:1.65;display:none;white-space:pre-line}
+.res.ok{background:rgba(34,197,94,.05);border:1px solid rgba(34,197,94,.2);color:#22c55e}
+.res.err{background:rgba(239,68,68,.05);border:1px solid rgba(239,68,68,.2);color:#f87171}
+.fw{width:100%}
+
+/* DEMO GRID */
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+@media(max-width:800px){.demo-grid{grid-template-columns:1fr}}
+
+/* ACTIVITY */
+.act-header{padding:12px 18px;border-bottom:1px solid #111;display:flex;justify-content:space-between;align-items:center;background:#0d0d0d}
+.act-title{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#444}
+.live{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:700;color:#22c55e;text-transform:uppercase;letter-spacing:.1em}
+.live-d{width:5px;height:5px;border-radius:50%;background:#22c55e;box-shadow:0 0 5px #22c55e;animation:blink 2s ease infinite}
+.act-row{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:center;padding:11px 18px;border-bottom:1px solid #0e0e0e;font-size:12px}
+.act-row:last-child{border-bottom:none}
+.act-row:hover{background:#0d0d0d}
+.ahn{font-weight:700;color:#22c55e}
+.awt{font-family:monospace;font-size:10px;color:#333;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aamt{font-weight:700;font-size:11px;white-space:nowrap}
+.atm{font-size:10px;color:#2a2a2a;white-space:nowrap}
+.act-empty{padding:32px;text-align:center;color:#2a2a2a;font-size:12px}
+
+/* TABLE */
+.tbl-wrap{border:1px solid #111;border-radius:12px;overflow:hidden}
+.search-bar{display:flex;gap:10px;margin-bottom:16px}
+.srch{flex:1;background:#080808;border:1px solid #1a1a1a;color:#fff;font-family:'Inter',sans-serif;font-size:12px;padding:9px 14px;border-radius:8px;outline:none;transition:border-color .15s}
+.srch:focus{border-color:#22c55e}.srch::placeholder{color:#2a2a2a}
+table{width:100%;border-collapse:collapse}
+thead th{background:#0a0a0a;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#333;padding:11px 16px;text-align:left;border-bottom:1px solid #111}
+tbody td{padding:12px 16px;font-size:12px;border-bottom:1px solid #0e0e0e}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#080808}
+.th{font-weight:700}.th a{color:#22c55e;text-decoration:none}.th a:hover{text-decoration:underline}
+.tw{font-family:monospace;font-size:10px;color:#333}
+.tn{display:inline-block;font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:100px;border:1px solid rgba(34,197,94,.25);color:#22c55e;background:rgba(34,197,94,.05)}
+.tt{color:#2a2a2a;font-size:10px}
+.te{padding:40px;text-align:center;color:#2a2a2a;font-size:12px}
+
+/* API BLOCK */
+.api-block{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+@media(max-width:700px){.api-block{grid-template-columns:1fr}}
+.api-code{background:#050505;border:1px solid #161616;border-radius:12px;padding:24px;font-family:'Courier New',monospace;font-size:12px;line-height:2;color:#444}
+.api-code .gc{color:#22c55e}.api-code .wc{color:#888}
+.api-desc{display:flex;flex-direction:column;justify-content:center;gap:8px}
+.api-desc h3{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.api-desc p{font-size:13px;color:#444;line-height:1.7}
+.api-desc b{color:#777}
+
+/* CTA */
+.cta{padding:100px 24px;text-align:center;position:relative;overflow:hidden;border-top:1px solid #0d0d0d}
+.cta-glow{position:absolute;width:500px;height:200px;background:radial-gradient(ellipse,rgba(34,197,94,.07) 0%,transparent 70%);left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
+.cta h2{font-size:clamp(36px,7vw,72px);font-weight:900;letter-spacing:-.04em;line-height:.98;margin-bottom:16px}
+.cta h2 b{color:#22c55e}
+.cta p{font-size:15px;color:#444;margin-bottom:32px}
+
+/* FOOTER */
+footer{padding:24px 28px;border-top:1px solid #0d0d0d;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.ft-brand{display:flex;align-items:center;gap:7px;text-decoration:none}
+.ft-brand img{width:20px;image-rendering:pixelated}
+.ft-brand span{font-size:13px;font-weight:800;color:#fff}
+.ft-brand b{color:#22c55e}
+.ft-copy{font-size:11px;color:#2a2a2a}
+.ft-links{display:flex;gap:18px}
+.ft-links a{font-size:11px;color:#333;text-decoration:none;transition:color .15s}
+.ft-links a:hover{color:#22c55e}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="#">
+    <img src="/logo.png" alt="">
+    <span class="nav-brand-name">Claim<b>r</b></span>
+  </a>
+  <div class="nav-right">
+    <a class="nav-link" href="#how">How it works</a>
+    <a class="nav-link" href="#demo">Try it</a>
+    <a class="nav-link" href="#registry">Registry</a>
+    <a class="pill pill-green" href="#demo" style="font-size:12px;padding:7px 16px">Register →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-aura"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-ring2"></div>
+  <div class="hero-inner">
+    <div class="hero-tag"><span class="hero-dot"></span>Live on Solana</div>
+    <img class="hero-logo" src="/logo.png" alt="Claimr">
+    <h1>Send fees<br>to <span class="g">any</span> <span class="d">X</span><br>handle.</h1>
+    <p class="hero-sub">No wallet required to receive. Fees sit in escrow, tagged to the handle. The owner claims whenever — just log in with <b>X OAuth</b>.</p>
+    <div class="hero-btns">
+      <a class="pill pill-green" href="#demo" style="font-size:14px;padding:12px 26px">Register your handle →</a>
+      <a class="pill pill-outline" href="#how" style="font-size:14px;padding:12px 26px">How it works</a>
+    </div>
+    <div class="stat-strip">
+      <div class="stat-item">
+        <div class="stat-val" id="st-h">—</div>
+        <div class="stat-lbl">Handles</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val" id="st-t">—</div>
+        <div class="stat-lbl">Transactions</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val" id="st-v">—</div>
+        <div class="stat-lbl">SOL routed</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- HOW -->
+<div class="how-strip" id="how">
+  <div class="how-step">
+    <div class="how-n">01</div>
+    <div class="how-arrow">→</div>
+    <h3>Send to a handle</h3>
+    <p>Enter <b>@anyhandle</b>, connect Phantom, pick an amount. The recipient doesn't need a wallet yet.</p>
+  </div>
+  <div class="how-step">
+    <div class="how-n">02</div>
+    <div class="how-arrow">→</div>
+    <h3>Escrow holds it</h3>
+    <p>SOL is held by Claimr, tagged to the <b>X handle</b>. It sits there until they're ready.</p>
+  </div>
+  <div class="how-step">
+    <div class="how-n">03</div>
+    <h3>Owner claims</h3>
+    <p>Log in with <b>X OAuth</b>, connect any Solana wallet, and withdraw — instantly, zero extra fees.</p>
+  </div>
+</div>
+
+<!-- DEMO -->
+<div class="panel" id="demo">
+  <div class="panel-inner">
+    <div class="panel-label">Try it</div>
+    <div class="panel-title">Register. Send. <span>Claim.</span></div>
+
+    <div class="demo-grid">
+      <!-- FORM CARD -->
+      <div class="card">
+        <div class="card-bar">
+          <div class="card-dot"></div>
+          <div class="card-dot"></div>
+          <div class="card-dot"></div>
+          <span style="font-size:11px;color:#333;margin-left:8px">claimr.xyz</span>
+        </div>
+        <div class="tabs">
+          <div class="tab on" data-t="reg">Register</div>
+          <div class="tab" data-t="send">Send fees</div>
+          <div class="tab" data-t="look">Lookup</div>
+        </div>
+
+        <div class="tab-body on" id="tb-reg">
+          <div class="f"><label>Your X Handle</label><input id="r-h" placeholder="@yourhandle"></div>
+          <div class="f"><label>Solana Wallet</label><input id="r-w" placeholder="Paste address or connect Phantom"></div>
+          <div class="f"><label>Network</label><input id="r-n" value="mainnet"></div>
+          <button class="pill pill-outline fw" onclick="connectForReg()" id="r-ph" style="margin-bottom:10px;font-size:12px;padding:9px">🔒 Connect Phantom to autofill</button>
+          <button class="pill pill-green fw" onclick="doRegister()" style="font-size:13px;padding:10px">Register handle →</button>
+          <div class="res" id="r-res"></div>
+        </div>
+
+        <div class="tab-body" id="tb-send">
+          <div class="f"><label>Send to</label><input id="s-h" placeholder="@handle"></div>
+          <div class="f"><label>Amount (SOL)</label><input type="number" id="s-a" placeholder="0.1" step="0.01" min="0.001"></div>
+          <button class="pill pill-outline fw" onclick="connectForSend()" id="s-ph" style="margin-bottom:10px;font-size:12px;padding:9px">🔒 Connect Phantom</button>
+          <button class="pill pill-green fw" onclick="doSend()" style="font-size:13px;padding:10px">Send →</button>
+          <div class="res" id="s-res"></div>
+        </div>
+
+        <div class="tab-body" id="tb-look">
+          <div class="f"><label>X Handle</label><input id="l-h" placeholder="@handle" onkeydown="if(event.key==='Enter')doLookup()"></div>
+          <button class="pill pill-green fw" onclick="doLookup()" style="font-size:13px;padding:10px">Look up →</button>
+          <div class="res" id="l-res"></div>
+        </div>
+      </div>
+
+      <!-- ACTIVITY -->
+      <div class="card">
+        <div class="act-header">
+          <span class="act-title">Live activity</span>
+          <span class="live"><span class="live-d"></span>Live</span>
+        </div>
+        <div id="act-list"><div class="act-empty">No activity yet</div></div>
+      </div>
+    </div>
+
+    <!-- API -->
+    <div class="api-block">
+      <div class="api-code">
+        <span class="wc"># Integrate in one line</span><br><br>
+        GET <span class="gc">/api/lookup/:handle</span><br>
+        <span style="color:#222">→ { handle, wallet, network }</span><br><br>
+        POST <span class="gc">/api/register</span><br>
+        <span style="color:#222">→ { handle, wallet, network }</span><br><br>
+        GET <span class="gc">/api/registry?q=</span><br>
+        GET <span class="gc">/api/stats</span>
+      </div>
+      <div class="api-desc">
+        <h3>Open API.<br>Plug in anywhere.</h3>
+        <p>Any launchpad, trading bot, or protocol can route fees to X handles with a single GET. <b>No keys. No auth.</b> Just read and write.</p>
+        <a class="pill pill-outline" href="/api/stats" target="_blank" style="font-size:12px;padding:8px 16px;margin-top:8px;width:fit-content">Try /api/stats ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- REGISTRY -->
+<div class="panel" id="registry">
+  <div class="panel-inner">
+    <div class="panel-label">Registry</div>
+    <div class="panel-title">Every registered handle.</div>
+    <div class="search-bar">
+      <input class="srch" id="s-q" placeholder="Search handles..." oninput="searchReg()">
+      <button class="pill pill-outline" onclick="loadReg()" style="font-size:12px;padding:9px 16px">↺</button>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Handle</th><th>Wallet</th><th>Network</th><th>Registered</th></tr></thead>
+        <tbody id="reg-body"><tr><td colspan="4" class="te">Loading...</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta">
+  <div class="cta-glow"></div>
+  <img src="/logo.png" style="width:56px;image-rendering:pixelated;filter:drop-shadow(0 0 16px rgba(34,197,94,.5));margin-bottom:20px">
+  <h2>Your handle.<br><b>Your money.</b></h2>
+  <p>Register free. No wallet needed to start receiving.</p>
+  <a class="pill pill-green" href="#demo" style="font-size:14px;padding:13px 28px">Get started →</a>
+</div>
+
+<footer>
+  <a class="ft-brand" href="#">
+    <img src="/logo.png" alt="">
+    <span>Claim<b>r</b></span>
+  </a>
+  <span class="ft-copy">Built on Solana · © 2025 Claimr</span>
+  <div class="ft-links">
+    <a href="#">Docs</a>
+    <a href="/api/stats" target="_blank">API</a>
+    <a href="https://x.com" target="_blank">X</a>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/@solana/web3.js@1.87.6/lib/index.iife.min.js"></script>
+<script>
+var pkStr = null;
+
+// tabs
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click', function(){
+    var id = this.dataset.t;
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
+    document.querySelectorAll('.tab-body').forEach(function(x){x.classList.remove('on')});
+    this.classList.add('on');
+    document.getElementById('tb-'+id).classList.add('on');
+  });
+});
+
+function res(id, msg, isErr){
+  var el = document.getElementById(id);
+  el.textContent = msg; el.style.display='block';
+  el.className = 'res ' + (isErr?'err':'ok');
+}
+
+async function connectPhantom(){
+  if (!window.solana||!window.solana.isPhantom){ alert('Install Phantom at phantom.app'); return null; }
+  try{ var r = await window.solana.connect(); pkStr = r.publicKey.toString(); return pkStr; }
+  catch(e){ return null; }
+}
+async function connectForReg(){
+  var pk = await connectPhantom();
+  if(pk){ document.getElementById('r-w').value=pk; document.getElementById('r-ph').textContent='✓ '+pk.slice(0,6)+'...'+pk.slice(-4); }
+}
+async function connectForSend(){
+  var pk = await connectPhantom();
+  if(pk) document.getElementById('s-ph').textContent='✓ '+pk.slice(0,6)+'...'+pk.slice(-4);
+}
+
+async function doRegister(){
+  var h = document.getElementById('r-h').value.trim();
+  var w = document.getElementById('r-w').value.trim();
+  var n = document.getElementById('r-n').value.trim()||'mainnet';
+  if(!h||!w) return res('r-res','Handle and wallet required.',true);
+  var r = await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({handle:h,wallet:w,network:n})});
+  var d = await r.json();
+  if(d.error) return res('r-res',d.error,true);
+  res('r-res',(d.updated?'↺ Updated':'✓ Registered')+' @'+d.handle+'\n→ '+d.wallet,false);
+  loadStats(); loadReg();
+}
+
+async function doSend(){
+  var h = document.getElementById('s-h').value.trim().replace(/^@/,'').toLowerCase();
+  var a = parseFloat(document.getElementById('s-a').value);
+  if(!h||!a||a<=0) return res('s-res','Handle and amount required.',true);
+  var lr = await fetch('/api/lookup/'+h);
+  var ld = await lr.json();
+  if(ld.error) return res('s-res','@'+h+' is not registered.',true);
+  if(!pkStr){ var pk = await connectPhantom(); if(!pk) return res('s-res','Connect Phantom first.',true); }
+  res('s-res','Building tx...',false);
+  try{
+    var conn = new solanaWeb3.Connection(solanaWeb3.clusterApiUrl('mainnet-beta'),'confirmed');
+    var from = new solanaWeb3.PublicKey(pkStr);
+    var to   = new solanaWeb3.PublicKey(ld.wallet);
+    var lam  = Math.round(a*solanaWeb3.LAMPORTS_PER_SOL);
+    var tx = new solanaWeb3.Transaction().add(solanaWeb3.SystemProgram.transfer({fromPubkey:from,toPubkey:to,lamports:lam}));
+    var bh = await conn.getRecentBlockhash();
+    tx.recentBlockhash=bh.blockhash; tx.feePayer=from;
+    var signed = await window.solana.signTransaction(tx);
+    var sig = await conn.sendRawTransaction(signed.serialize());
+    await conn.confirmTransaction(sig,'confirmed');
+    await fetch('/api/tx/log',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({handle:h,wallet:ld.wallet,amount:a,sig:sig,sender:pkStr})});
+    res('s-res','✓ Sent '+a+' SOL to @'+h+'\n'+sig.slice(0,24)+'...',false);
+    loadStats(); loadActivity();
+  }catch(e){ res('s-res','Error: '+e.message,true); }
+}
+
+async function doLookup(){
+  var h = document.getElementById('l-h').value.trim().replace(/^@/,'').toLowerCase();
+  if(!h) return;
+  var r = await fetch('/api/lookup/'+h);
+  var d = await r.json();
+  if(d.error) return res('l-res','✗ @'+h+' not registered.',true);
+  res('l-res','✓ @'+d.handle+'\n→ '+d.wallet+'\nNetwork: '+d.network,false);
+}
+
+function ago(ts){
+  var s=Math.floor(Date.now()/1000)-ts;
+  if(s<60) return s+'s';
+  if(s<3600) return Math.floor(s/60)+'m';
+  if(s<86400) return Math.floor(s/3600)+'h';
+  return Math.floor(s/86400)+'d';
+}
+
+async function loadStats(){
+  try{
+    var d=await(await fetch('/api/stats')).json();
+    document.getElementById('st-h').textContent=d.handles;
+    document.getElementById('st-t').textContent=d.txs;
+    document.getElementById('st-v').textContent=(d.volume||0).toFixed(2);
+  }catch(e){}
+}
+
+async function loadActivity(){
+  try{
+    var d=await(await fetch('/api/tx/recent')).json();
+    var el=document.getElementById('act-list');
+    el.innerHTML='';
+    if(!d.rows||!d.rows.length){el.innerHTML='<div class="act-empty">No activity yet</div>';return;}
+    d.rows.forEach(function(tx){
+      var row=document.createElement('div');row.className='act-row';
+      row.innerHTML='<span class="ahn">@'+tx.handle+'</span><span class="awt" style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+tx.wallet+'</span><span class="aamt">'+tx.amount+' SOL</span><span class="atm">'+ago(tx.ts)+'</span>';
+      el.appendChild(row);
+    });
+  }catch(e){}
+}
+
+async function loadReg(q){
+  var url='/api/registry'+(q?'?q='+encodeURIComponent(q):'');
+  try{
+    var d=await(await fetch(url)).json();
+    var tb=document.getElementById('reg-body');
+    if(!d.rows||!d.rows.length){tb.innerHTML='<tr><td colspan="4" class="te">No handles yet — be first.</td></tr>';return;}
+    tb.innerHTML=d.rows.map(function(r){
+      return '<tr><td class="th"><a href="https://x.com/'+r.handle+'" target="_blank">@'+r.handle+'</a></td><td class="tw" style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+r.wallet+'</td><td><span class="tn">'+r.network+'</span></td><td class="tt">'+ago(r.created)+'</td></tr>';
+    }).join('');
+  }catch(e){document.getElementById('reg-body').innerHTML='<tr><td colspan="4" class="te">Failed to load.</td></tr>';}
+}
+
+var srchTimer;
+function searchReg(){clearTimeout(srchTimer);srchTimer=setTimeout(function(){loadReg(document.getElementById('s-q').value.trim())},300)}
+
+loadStats(); loadActivity(); loadReg();
+setInterval(function(){loadActivity();loadStats()},15000);
+</script>
+</body>
+</html>
