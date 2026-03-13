@@ -1,4 +1,12 @@
 {
-  "outputDirectory": "public",
-  "installCommand": "echo skip"
+  "version": 2,
+  "builds": [
+    { "src": "public/**", "use": "@vercel/static" },
+    { "src": "api/**/*.js", "use": "@vercel/node" }
+  ],
+  "routes": [
+    { "src": "/api/(.*)", "dest": "/api/$1" },
+    { "src": "/logo.png", "dest": "/public/logo.png" },
+    { "src": "/(.*)", "dest": "/public/index.html" }
+  ]
 }
